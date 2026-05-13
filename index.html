@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暮光咖啡 — 精品咖啡體驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --espresso: #2c1810;
+      --roast: #4a2c1a;
+      --cream: #f0ebe4;
+      --beige: #e8dfd3;
+      --gold: #c8a96e;
+      --white: #ffffff;
+      --gray: #888;
+      --text: #2c1810;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(240,235,228,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--beige); }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--roast); text-decoration: none; letter-spacing: 0.03em; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--roast); color: var(--cream) !important; padding: 9px 22px; border-radius: 100px; font-size: 13px !important; font-weight: 600 !important; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--espresso); }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; background: var(--cream); padding: 0 48px; }
+    .hero-content { flex: 1; max-width: 540px; padding: 120px 0; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 500; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(44px, 7vw, 80px); line-height: 1.1; color: var(--espresso); margin-bottom: 24px; }
+    .hero-sub { font-size: 16px; color: var(--gray); font-weight: 300; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-dark { background: var(--espresso); color: var(--cream); padding: 14px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-dark:hover { background: var(--roast); transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--espresso); color: var(--espresso); padding: 14px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-outline:hover { background: var(--beige); }
+    .hero-img-col { flex: 1; display: flex; justify-content: center; align-items: center; padding: 120px 0; }
+    .hero-img { width: 100%; max-width: 480px; aspect-ratio: 3/4; object-fit: cover; border-radius: 200px 200px 24px 24px; box-shadow: 0 40px 80px rgba(44,24,16,0.15); }
+
+    .marquee-strip { background: var(--espresso); padding: 12px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 60px; animation: marquee 25s linear infinite; white-space: nowrap; }
+    .marquee-strip span { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,235,228,0.6); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .philosophy { padding: 100px 48px; background: var(--white); }
+    .philosophy-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .philosophy-inner .eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .philosophy-inner h2 { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 42px); color: var(--espresso); margin-bottom: 24px; }
+    .philosophy-inner p { font-size: 16px; color: var(--gray); line-height: 1.9; max-width: 640px; margin: 0 auto; }
+
+    .menu-section { padding: 100px 48px; background: var(--cream); }
+    .section-header { max-width: 1100px; margin: 0 auto 56px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .section-header h2 { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--espresso); }
+    .menu-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .menu-card { background: var(--white); border-radius: 20px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(44,24,16,0.1); }
+    .menu-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+    .menu-card-body { padding: 28px; }
+    .menu-card h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--espresso); margin-bottom: 8px; }
+    .menu-card p { font-size: 13px; color: var(--gray); margin-bottom: 16px; }
+    .menu-price { font-size: 18px; font-weight: 600; color: var(--gold); }
+
+    .story-band { background: var(--espresso); padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; max-width: 1100px; margin: 0 auto; }
+    .story-item { text-align: center; }
+    .story-item h3 { font-family: 'DM Serif Display', serif; font-size: 52px; color: var(--gold); margin-bottom: 8px; }
+    .story-item p { font-size: 13px; color: rgba(240,235,228,0.5); letter-spacing: 0.1em; }
+
+    .locations { padding: 100px 48px; background: var(--beige); }
+    .locations-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .location-card { background: var(--white); border-radius: 16px; padding: 36px; }
+    .location-card h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--espresso); margin-bottom: 12px; }
+    .location-card p { font-size: 14px; color: var(--gray); margin-bottom: 4px; }
+    .location-status { margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    footer { background: var(--espresso); padding: 64px 48px 32px; }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { font-size: 28px; display: inline-block; margin-bottom: 16px; }
+    .footer-brand p { font-size: 13px; color: rgba(240,235,228,0.4); line-height: 1.8; }
+    .footer-col h4 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: rgba(240,235,228,0.4); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--cream); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 32px; border-top: 1px solid rgba(240,235,228,0.1); font-size: 12px; color: rgba(240,235,228,0.3); display: flex; justify-content: space-between; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; padding: 0 24px; }
+      .hero-content { padding: 120px 0 40px; }
+      .hero-img-col { padding: 0 0 60px; }
+      .menu-grid, .locations-grid { grid-template-columns: 1fr; }
+      .story-band { grid-template-columns: 1fr; gap: 32px; }
+      .section-header { flex-direction: column; gap: 12px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">暮光咖啡</a>
+  <ul class="nav-links">
+    <li><a href="#menu">咖啡</a></li>
+    <li><a href="#philosophy">理念</a></li>
+    <li><a href="#locations">據點</a></li>
+    <li><a href="#" class="nav-cta">線上預訂</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Specialty Coffee · 台北</p>
+    <h1>一杯咖啡的<br>光影時刻</h1>
+    <p class="hero-sub">從選豆、烘焙到冲煮，每一步都在追求一杯能讓你停下來的咖啡。</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-dark">探索菜單</a>
+      <a href="#philosophy" class="btn-outline">我們的理念</a>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="精品咖啡">
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>☕ 精品咖啡 &nbsp;&nbsp;🌱 單一產地 &nbsp;&nbsp;🔥 小批烘焙 &nbsp;&nbsp;📍 全台 6 店 &nbsp;&nbsp;🎁 咖啡豆訂閱</span>
+    <span>☕ 精品咖啡 &nbsp;&nbsp;🌱 單一產地 &nbsp;&nbsp;🔥 小批烘焙 &nbsp;&nbsp;📍 全台 6 店 &nbsp;&nbsp;🎁 咖啡豆訂閱</span>
+  </div>
+</div>
+
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-inner">
+    <p class="eyebrow">我們的咖啡哲學</p>
+    <h2>不只是咖啡，是一段光影</h2>
+    <p>每一支咖啡豆背後都有一個產地、一位農民、一段故事。我們親訪產地，挑選後親自烘焙，用適合的參數冲煮，把這段旅程完整帶到你面前。</p>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <h2>精選咖啡</h2>
+    <a href="#" style="color:var(--gold);font-size:14px;font-weight:600;text-decoration:none;">線上選豆 →</a>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80" alt="手沖藝妓">
+      <div class="menu-card-body">
+        <h3>巴拿馬藝妓</h3>
+        <p>淺烘焙，花香與柑橘風味層次分明，2024 產季精選</p>
+        <div class="menu-price">NT$ 180 <small>/ 杯</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="拿鐵">
+      <div class="menu-card-body">
+        <h3>經典拿鐵</h3>
+        <p>中烘焙巴西與衣索匹亞拼配，100% 鮮乳，奶泡細緻</p>
+        <div class="menu-price">NT$ 120 <small>/ 杯</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="冷萃">
+      <div class="menu-card-body">
+        <h3>肯亞 AA 冷萃</h3>
+        <p>16 小時低溫冷萃，黑醋粟與莓果香氣，清爽回甘</p>
+        <div class="menu-price">NT$ 150 <small>/ 杯</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=500&q=80" alt="濃縮">
+      <div class="menu-card-body">
+        <h3>義式濃縮</h3>
+        <p>深烘焙拼配，油脂豐富，經典義式風味</p>
+        <div class="menu-price">NT$ 90 <small>/ 杯</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=500&q=80" alt="手沖">
+      <div class="menu-card-body">
+        <h3>耶加雪菲手衝</h3>
+        <p>定時溫控手冲，茉莉花香與檸檬果香</p>
+        <div class="menu-price">NT$ 160 <small>/ 杯</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&q=80" alt="甜點">
+      <div class="menu-card-body">
+        <h3>提拉米蘇</h3>
+        <p>手工提拉米蘇，Mascarpone 與 espresso 的經典搭配</p>
+        <div class="menu-price">NT$ 140 <small>/ 份</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="story-band">
+  <div class="story-item"><h3>12</h3><p>產地合作農莊</p></div>
+  <div class="story-item"><h3>48HR</h3><p>從烘焙到杯中</p></div>
+  <div class="story-item"><h3>6</h3><p>全台直營門市</p></div>
+</div>
+
+<section class="locations" id="locations">
+  <div class="locations-grid">
+    <div class="location-card">
+      <h3>台北・信義店</h3>
+      <p>台北市信義區忠孝東路五段 68 號</p>
+      <p>捷運市政府站 3 號出口步行 4 分鐘</p>
+      <p>08:00 - 22:00</p>
+      <div class="location-status"><span class="status-dot"></span><span style="color:#4ade80">營業中</span></div>
+    </div>
+    <div class="location-card">
+      <h3>台北・大安店</h3>
+      <p>台北市大安區和平東路三段 128 號</p>
+      <p>捷運科技大樓站步行 3 分鐘</p>
+      <p>07:30 - 21:30</p>
+      <div class="location-status"><span class="status-dot"></span><span style="color:#4ade80">營業中</span></div>
+    </div>
+    <div class="location-card">
+      <h3>新北・板橋店</h3>
+      <p>新北市板橋區中山路一段 188 號</p>
+      <p>捷運府中站步行 5 分鐘</p>
+      <p>08:00 - 21:00</p>
+      <div class="location-status"><span class="status-dot" style="background:#facc15"></span><span style="color:#facc15">明日 08:00</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">暮光咖啡</a>
+      <p>不只是咖啡，是一段光影。一杯能讓你停下來的咖啡。</p>
+    </div>
+    <div class="footer-col">
+      <h4>咖啡</h4>
+      <ul>
+        <li><a href="#">單品手衝</a></li>
+        <li><a href="#">義式咖啡</a></li>
+        <li><a href="#">冷萃系列</a></li>
+        <li><a href="#">咖啡豆</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>聯絡</h4>
+      <ul>
+        <li><a href="mailto:hello@duskcoffee.tw">hello@duskcoffee.tw</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LINE 官方</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 暮光咖啡 Dusk Coffee. All rights reserved.</span>
+    <span>全台 6 店・精品咖啡</span>
+  </div>
+</footer>
+
+</body>
+</html>
